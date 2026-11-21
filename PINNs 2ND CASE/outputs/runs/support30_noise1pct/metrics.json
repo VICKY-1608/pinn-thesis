@@ -1,0 +1,79 @@
+{
+  "case": "support30",
+  "description": "One damage near support (x = 0.1), 30 %",
+  "noise": 0.01,
+  "sigma": 0.010047112669623772,
+  "sigma_loss": 0.010047112669623772,
+  "train_seconds": 603.2801415920258,
+  "data_chi2": 0.759738295471224,
+  "E_rel_l2": 0.07090044416349242,
+  "pinn": {
+    "spots": [
+      {
+        "center": 0.1,
+        "severity": 0.3,
+        "fwhm": 0.07064460135092848,
+        "detected": true,
+        "x_pred": 0.14200000000000002,
+        "loc_err": 0.04200000000000001,
+        "sev_pred": 0.08603656927007941,
+        "sev_err": -0.21396343072992058,
+        "fwhm_pred": 0.3140254217552831,
+        "width_truncated": true
+      }
+    ],
+    "false_alarms": [
+      {
+        "x": 0.7195,
+        "severity": 0.05149312688295482,
+        "fwhm": 0.15118603238666772,
+        "width_truncated": false,
+        "near_support": false
+      }
+    ],
+    "n_false": 1,
+    "n_false_near_support": 0,
+    "max_false_severity": 0.05149312688295482,
+    "background_max_abs": 0.1556009460917953,
+    "d_rmse": 0.06945729879547727,
+    "x_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "baseline": {
+    "spots": [
+      {
+        "center": 0.1,
+        "severity": 0.3,
+        "fwhm": 0.07064460135092848,
+        "detected": false
+      }
+    ],
+    "false_alarms": [
+      {
+        "x": 0.9553846153846154,
+        "severity": 0.1315377652146953,
+        "fwhm": 0.02636368856170579,
+        "width_truncated": true,
+        "near_support": true
+      }
+    ],
+    "n_false": 1,
+    "n_false_near_support": 1,
+    "max_false_severity": 0.1315377652146953,
+    "background_max_abs": 0.1315377652146953,
+    "d_rmse": 0.0770712860384734,
+    "x_range": [
+      0.04461538461538461,
+      0.9553846153846154
+    ]
+  },
+  "config": {
+    "lambda_reg": 0.01,
+    "warmup": 1000,
+    "adam": 5000,
+    "lbfgs": 1500,
+    "quick": false
+  }
+}

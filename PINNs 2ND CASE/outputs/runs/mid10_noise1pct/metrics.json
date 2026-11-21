@@ -1,0 +1,65 @@
+{
+  "case": "mid10",
+  "description": "One damage at mid-span, 10 %",
+  "noise": 0.01,
+  "sigma": 0.01017660092560881,
+  "sigma_loss": 0.01017660092560881,
+  "train_seconds": 560.8125507831573,
+  "data_chi2": 0.7740444769338193,
+  "E_rel_l2": 0.02667636812278566,
+  "pinn": {
+    "spots": [
+      {
+        "center": 0.5,
+        "severity": 0.1,
+        "fwhm": 0.07064460135092848,
+        "detected": false
+      }
+    ],
+    "false_alarms": [],
+    "n_false": 0,
+    "n_false_near_support": 0,
+    "max_false_severity": 0.0,
+    "background_max_abs": 0.02909508964960228,
+    "d_rmse": 0.026482247714461386,
+    "x_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "baseline": {
+    "spots": [
+      {
+        "center": 0.5,
+        "severity": 0.1,
+        "fwhm": 0.07064460135092848,
+        "detected": false
+      }
+    ],
+    "false_alarms": [
+      {
+        "x": 0.9553846153846154,
+        "severity": 0.07899675594438182,
+        "fwhm": 0.019715836762139505,
+        "width_truncated": true,
+        "near_support": true
+      }
+    ],
+    "n_false": 1,
+    "n_false_near_support": 1,
+    "max_false_severity": 0.07899675594438182,
+    "background_max_abs": 3.242289550653763,
+    "d_rmse": 0.36590810891165887,
+    "x_range": [
+      0.04461538461538461,
+      0.9553846153846154
+    ]
+  },
+  "config": {
+    "lambda_reg": 0.01,
+    "warmup": 1000,
+    "adam": 5000,
+    "lbfgs": 1500,
+    "quick": false
+  }
+}

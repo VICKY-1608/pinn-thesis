@@ -1,0 +1,37 @@
+{
+  "metrics": {
+    "w_rel_l2": 0.005033474538176294,
+    "E_rel_l2": 0.14019011515569957,
+    "E_rel_l2_identifiable_region": 0.13437837164528096,
+    "E_max_abs_err": 0.42208621527396617
+  },
+  "config": {
+    "warmup_steps": 1000,
+    "adam_steps": 5000,
+    "lbfgs_steps": 1500,
+    "lr": 0.002,
+    "lr_final": 0.0001,
+    "n_collocation": 256,
+    "log_every": 250,
+    "seed": 0,
+    "weights": {
+      "data": 1.0,
+      "pde": 1000.0,
+      "bc": 1000.0,
+      "reg": 0.03
+    }
+  },
+  "args": {
+    "sensors": "40",
+    "noise": "0.01",
+    "seed": "0",
+    "warmup": "1000",
+    "adam": "5000",
+    "lbfgs": "1500",
+    "w_pde": "1000.0",
+    "w_bc": "1000.0",
+    "w_reg": "0.03",
+    "quick": "False",
+    "out": "C:\\Users\\AMALK~1\\AppData\\Local\\Temp\\claude\\8b1112cad583b2ce\\dd44a4f6-da99-497c-adc7-e65300e2a96b\\scratchpad\\reg_3e-2"
+  }
+}

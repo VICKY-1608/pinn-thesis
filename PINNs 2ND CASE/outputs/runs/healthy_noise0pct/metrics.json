@@ -1,0 +1,43 @@
+{
+  "case": "healthy",
+  "description": "No damage (false-alarm check)",
+  "noise": 0.0,
+  "sigma": 0.0,
+  "sigma_loss": 0.0009992729727656348,
+  "train_seconds": 179.37604665756226,
+  "data_chi2": 8.247141181914112e-05,
+  "E_rel_l2": 0.004433036233919614,
+  "pinn": {
+    "spots": [],
+    "false_alarms": [],
+    "n_false": 0,
+    "n_false_near_support": 0,
+    "max_false_severity": 0.0,
+    "background_max_abs": 0.025487737978932445,
+    "d_rmse": 0.004433036233919614,
+    "x_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "baseline": {
+    "spots": [],
+    "false_alarms": [],
+    "n_false": 0,
+    "n_false_near_support": 0,
+    "max_false_severity": 0.0,
+    "background_max_abs": 0.0023748125706650747,
+    "d_rmse": 0.0007998275770319454,
+    "x_range": [
+      0.04461538461538461,
+      0.9553846153846154
+    ]
+  },
+  "config": {
+    "lambda_reg": 0.01,
+    "warmup": 1000,
+    "adam": 5000,
+    "lbfgs": 1500,
+    "quick": false
+  }
+}

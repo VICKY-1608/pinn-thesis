@@ -1,0 +1,8 @@
+# CPU build is plenty for this problem size:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+numpy
+sympy>=1.12
+matplotlib
+scipy        # Step 2 baseline (smoothing spline)
+pytest

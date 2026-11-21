@@ -1,0 +1,69 @@
+{
+  "case": "support30",
+  "description": "One damage near support (x = 0.1), 30 %",
+  "noise": 0.003,
+  "sigma": 0.003014133800887132,
+  "sigma_loss": 0.003014133800887132,
+  "train_seconds": 179.75409746170044,
+  "data_chi2": 0.7461629701506393,
+  "E_rel_l2": 0.06212718506967497,
+  "pinn": {
+    "spots": [
+      {
+        "center": 0.1,
+        "severity": 0.3,
+        "fwhm": 0.07064460135092848,
+        "detected": true,
+        "x_pred": 0.0,
+        "loc_err": 0.1,
+        "sev_pred": 0.10046031801553079,
+        "sev_err": -0.1995396819844692,
+        "fwhm_pred": 0.2567471344577108,
+        "width_truncated": true
+      }
+    ],
+    "false_alarms": [],
+    "n_false": 0,
+    "n_false_near_support": 0,
+    "max_false_severity": 0.0,
+    "background_max_abs": 0.14263868396929258,
+    "d_rmse": 0.060862615285677935,
+    "x_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "baseline": {
+    "spots": [
+      {
+        "center": 0.1,
+        "severity": 0.3,
+        "fwhm": 0.07064460135092848,
+        "detected": true,
+        "x_pred": 0.04461538461538461,
+        "loc_err": 0.05538461538461539,
+        "sev_pred": 0.2576349245511472,
+        "sev_err": -0.04236507544885276,
+        "fwhm_pred": 0.042853042241624936,
+        "width_truncated": true
+      }
+    ],
+    "false_alarms": [],
+    "n_false": 0,
+    "n_false_near_support": 0,
+    "max_false_severity": 0.0,
+    "background_max_abs": 0.03559593053526768,
+    "d_rmse": 0.04609338119626912,
+    "x_range": [
+      0.04461538461538461,
+      0.9553846153846154
+    ]
+  },
+  "config": {
+    "lambda_reg": 0.01,
+    "warmup": 1000,
+    "adam": 5000,
+    "lbfgs": 1500,
+    "quick": false
+  }
+}
