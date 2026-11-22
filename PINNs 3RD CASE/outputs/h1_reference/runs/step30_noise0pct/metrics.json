@@ -1,0 +1,92 @@
+{
+  "case": "step30",
+  "description": "Smoothed step (non-Gaussian), 30 %, x = 0.45-0.55",
+  "noise": 0.0,
+  "sigma": 0.0,
+  "sigma_loss": 0.001092885206735971,
+  "train_seconds": 540.799350976944,
+  "data_chi2": 0.12047747650927469,
+  "E_rel_l2": 0.05090150020091677,
+  "pinn": {
+    "spots": [
+      {
+        "center": 0.5,
+        "severity": 0.3,
+        "fwhm": 0.1,
+        "detected": true,
+        "x_pred": 0.49,
+        "loc_err": 0.010000000000000009,
+        "sev_pred": 0.2658463878087173,
+        "sev_err": -0.03415361219128271,
+        "fwhm_pred": 0.13463265708819488,
+        "width_truncated": false
+      }
+    ],
+    "false_alarms": [
+      {
+        "x": 1.0,
+        "severity": 0.075820772222987,
+        "fwhm": 0.10611253482187422,
+        "width_truncated": true,
+        "near_support": true
+      }
+    ],
+    "n_false": 1,
+    "n_false_near_support": 1,
+    "max_false_severity": 0.075820772222987,
+    "background_max_abs": 0.15225023972841645,
+    "d_rmse": 0.04956368589374068,
+    "x_range": [
+      0.0,
+      1.0
+    ]
+  },
+  "baseline": {
+    "spots": [
+      {
+        "center": 0.5,
+        "severity": 0.3,
+        "fwhm": 0.1,
+        "detected": true,
+        "x_pred": 0.51184,
+        "loc_err": 0.011839999999999962,
+        "sev_pred": 0.1876749692291108,
+        "sev_err": -0.11232503077088918,
+        "fwhm_pred": 0.22931026086094347,
+        "width_truncated": false
+      }
+    ],
+    "false_alarms": [
+      {
+        "x": 0.09379692307692307,
+        "severity": 0.0825786964068714,
+        "fwhm": 0.07785120677262941,
+        "width_truncated": false,
+        "near_support": true
+      },
+      {
+        "x": 0.9062030769230769,
+        "severity": 0.1371618465245874,
+        "fwhm": 0.0785151728133684,
+        "width_truncated": false,
+        "near_support": true
+      }
+    ],
+    "n_false": 2,
+    "n_false_near_support": 2,
+    "max_false_severity": 0.1371618465245874,
+    "background_max_abs": 0.5673380314397949,
+    "d_rmse": 0.09743435026473266,
+    "x_range": [
+      0.04461538461538461,
+      0.9553846153846154
+    ]
+  },
+  "config": {
+    "lambda_reg": 0.01,
+    "warmup": 1000,
+    "adam": 5000,
+    "lbfgs": 1500,
+    "quick": false
+  }
+}

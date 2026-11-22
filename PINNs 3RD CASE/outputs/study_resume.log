@@ -1,0 +1,143 @@
+﻿[1/63] healthy noise 1.0% seed 0: already done, skipping
+[2/63] mid10 noise 1.0% seed 0: already done, skipping
+[3/63] mid30 noise 1.0% seed 0: already done, skipping
+[4/63] mid50 noise 1.0% seed 0: already done, skipping
+[5/63] support30 noise 1.0% seed 0: already done, skipping
+[6/63] two noise 1.0% seed 0: already done, skipping
+[7/63] step30 noise 1.0% seed 0: already done, skipping
+[8/63] healthy noise 0.3% seed 0: already done, skipping
+[9/63] mid10 noise 0.3% seed 0: already done, skipping
+[10/63] mid30 noise 0.3% seed 0: already done, skipping
+[11/63] mid50 noise 0.3% seed 0: already done, skipping
+[12/63] support30 noise 0.3% seed 0: already done, skipping
+[13/63] two noise 0.3% seed 0: already done, skipping
+[14/63] step30 noise 0.3% seed 0: already done, skipping
+[15/63] healthy noise 0.0% seed 0: already done, skipping
+[16/63] mid10 noise 0.0% seed 0: already done, skipping
+[17/63] mid30 noise 0.0% seed 0: already done, skipping
+[18/63] mid50 noise 0.0% seed 0: already done, skipping
+[19/63] support30 noise 0.0% seed 0: already done, skipping
+[20/63] two noise 0.0% seed 0: already done, skipping
+[21/63] step30 noise 0.0% seed 0: already done, skipping
+[22/63] healthy noise 1.0% seed 1: already done, skipping
+[23/63] mid10 noise 1.0% seed 1: already done, skipping
+[24/63] mid30 noise 1.0% seed 1: already done, skipping
+[25/63] mid50 noise 1.0% seed 1: already done, skipping
+[26/63] support30 noise 1.0% seed 1: already done, skipping
+[27/63] two noise 1.0% seed 1: already done, skipping
+[28/63] step30 noise 1.0% seed 1: already done, skipping
+[29/63] healthy noise 0.3% seed 1: already done, skipping
+[30/63] mid10 noise 0.3% seed 1: already done, skipping
+[31/63] mid30 noise 0.3% seed 1: already done, skipping
+[32/63] mid50 noise 0.3% seed 1: already done, skipping
+[33/63] support30 noise 0.3% seed 1: already done, skipping
+[34/63] two noise 0.3% seed 1: already done, skipping
+[35/63] step30 noise 0.3% seed 1: already done, skipping
+[36/63] healthy noise 0.0% seed 1: already done, skipping
+[37/63] mid10 noise 0.0% seed 1: already done, skipping
+[38/63] mid30 noise 0.0% seed 1: already done, skipping
+[39/63] mid50 noise 0.0% seed 1: already done, skipping
+[40/63] support30 noise 0.0% seed 1: already done, skipping
+[41/63] two noise 0.0% seed 1: already done, skipping
+[42/63] step30 noise 0.0% seed 1: already done, skipping
+[43/63] healthy noise 1.0% seed 2: already done, skipping
+[44/63] mid10 noise 1.0% seed 2: already done, skipping
+[45/63] mid30 noise 1.0% seed 2: already done, skipping
+[46/63] mid50 noise 1.0% seed 2: already done, skipping
+[47/63] support30 noise 1.0% seed 2: already done, skipping
+[48/63] two noise 1.0% seed 2: already done, skipping
+[49/63] step30 noise 1.0% seed 2: already done, skipping
+[50/63] healthy noise 0.3% seed 2: already done, skipping
+[51/63] mid10 noise 0.3% seed 2: already done, skipping
+[52/63] mid30 noise 0.3% seed 2: already done, skipping
+[53/63] mid50 noise 0.3% seed 2: already done, skipping
+[54/63] support30 noise 0.3% seed 2: already done, skipping
+[55/63] two noise 0.3% seed 2: already done, skipping
+[56/63] step30 noise 0.3% seed 2: already done, skipping
+[57/63] healthy noise 0.0% seed 2: already done, skipping
+[58/63] mid10 noise 0.0% seed 2: already done, skipping
+[59/63] mid30 noise 0.0% seed 2: already done, skipping
+[60/63] mid50 noise 0.0% seed 2: already done, skipping
+[61/63] support30 noise 0.0% seed 2: already done, skipping
+[62/63] two noise 0.0% seed 2: already done, skipping
+[63/63] step30 noise 0.0% seed 2  (03:26:56)
+    K=1 [warmup] step     0  total=4.994e+05  E0=1.000 (c=0.500 s=0.10 w=0.188)  (1s)
+    K=1 [warmup] step   250  total=6.704e+02  E0=1.000 (c=0.500 s=0.10 w=0.188)  (4s)
+    K=1 [warmup] step   500  total=7.402e+01  E0=1.000 (c=0.500 s=0.10 w=0.188)  (7s)
+    K=1 [warmup] step   750  total=2.673e+01  E0=1.000 (c=0.500 s=0.10 w=0.188)  (10s)
+    K=1 [scan  ] E0=0.973 c=[0.5] s=[0.1] sigma=[0.1] score=4.658e-03 (K=0: 7.018e-03)
+    K=1 [settle] step  1000  total=5.888e+02  E0=0.973 (c=0.500 s=0.10 w=0.235)  (13s)
+    K=1 [settle] step  1250  total=7.075e+01  E0=0.973 (c=0.500 s=0.10 w=0.235)  (18s)
+    K=1 [settle] step  1500  total=5.192e+01  E0=0.973 (c=0.500 s=0.10 w=0.235)  (23s)
+    K=1 [settle] step  1750  total=3.830e+01  E0=0.973 (c=0.500 s=0.10 w=0.235)  (28s)
+    K=1 [adam  ] step  2000  total=4.055e+01  E0=0.963 (c=0.502 s=0.10 w=0.236)  (33s)
+    K=1 [adam  ] step  2250  total=2.127e+01  E0=0.949 (c=0.495 s=0.14 w=0.291)  (37s)
+    K=1 [adam  ] step  2500  total=1.232e+01  E0=0.988 (c=0.498 s=0.16 w=0.314)  (42s)
+    K=1 [adam  ] step  2750  total=8.976e+00  E0=1.005 (c=0.501 s=0.16 w=0.327)  (47s)
+    K=1 [adam  ] step  3000  total=7.825e+00  E0=1.016 (c=0.505 s=0.17 w=0.333)  (52s)
+    K=1 [adam  ] step  3250  total=6.564e+00  E0=1.025 (c=0.508 s=0.18 w=0.337)  (57s)
+    K=1 [adam  ] step  3500  total=6.136e+00  E0=1.033 (c=0.510 s=0.19 w=0.339)  (62s)
+    K=1 [adam  ] step  3750  total=5.189e+00  E0=1.040 (c=0.512 s=0.19 w=0.340)  (68s)
+    K=1 [adam  ] step  4000  total=4.542e+00  E0=1.047 (c=0.513 s=0.20 w=0.341)  (73s)
+    K=1 [adam  ] step  4250  total=4.527e+00  E0=1.053 (c=0.513 s=0.20 w=0.342)  (78s)
+    K=1 [adam  ] step  4500  total=4.164e+00  E0=1.059 (c=0.512 s=0.21 w=0.342)  (83s)
+    K=1 [adam  ] step  4750  total=4.231e+00  E0=1.063 (c=0.511 s=0.21 w=0.343)  (88s)
+    K=1 [adam  ] step  5000  total=3.635e+00  E0=1.067 (c=0.510 s=0.22 w=0.343)  (93s)
+    K=1 [adam  ] step  5250  total=3.758e+00  E0=1.071 (c=0.509 s=0.22 w=0.343)  (98s)
+    K=1 [adam  ] step  5500  total=3.525e+00  E0=1.074 (c=0.508 s=0.22 w=0.344)  (103s)
+    K=1 [adam  ] step  5750  total=3.607e+00  E0=1.077 (c=0.507 s=0.22 w=0.344)  (108s)
+    K=1 [adam  ] step  6000  total=3.628e+00  E0=1.078 (c=0.506 s=0.22 w=0.344)  (113s)
+    K=1 [adam  ] step  6250  total=3.493e+00  E0=1.081 (c=0.505 s=0.22 w=0.344)  (118s)
+    K=1 [adam  ] step  6500  total=3.575e+00  E0=1.081 (c=0.505 s=0.22 w=0.344)  (123s)
+    K=1 [adam  ] step  6750  total=3.597e+00  E0=1.083 (c=0.504 s=0.23 w=0.344)  (128s)
+    K=1 [lbfgs ] step  7050  total=3.135e+00  E0=1.093 (c=0.502 s=0.23 w=0.345)  (135s)
+    K=1 [lbfgs ] step  7300  total=2.174e+00  E0=1.098 (c=0.500 s=0.24 w=0.345)  (143s)
+    K=1 [lbfgs ] step  7550  total=2.151e+00  E0=1.096 (c=0.500 s=0.24 w=0.342)  (151s)
+    K=1 [lbfgs ] step  7800  total=2.077e+00  E0=1.089 (c=0.500 s=0.23 w=0.330)  (159s)
+    K=1 [lbfgs ] step  8050  total=1.961e+00  E0=1.080 (c=0.500 s=0.23 w=0.312)  (167s)
+    K=1 [lbfgs ] step  8300  total=1.739e+00  E0=1.070 (c=0.500 s=0.23 w=0.292)  (175s)
+    K=1 [lbfgs ] step  8550  total=1.552e+00  E0=1.063 (c=0.500 s=0.23 w=0.274)  (183s)
+    K=1 [final ] step  8738  total=1.329e+00  E0=1.046 (c=0.500 s=0.22 w=0.243)  (189s)
+  K=1 done in 3.2 min  chi2/N=1.19  E0=1.046  c=[0.5] s=[0.224] fwhm=[0.243]
+    K=2 [warmup] step     0  total=4.994e+05  E0=1.000 (c=0.500 s=0.10 w=0.188) (c=0.500 s=0.10 w=0.188)  (0s)
+    K=2 [warmup] step   250  total=6.704e+02  E0=1.000 (c=0.500 s=0.10 w=0.188) (c=0.500 s=0.10 w=0.188)  (3s)
+    K=2 [warmup] step   500  total=7.402e+01  E0=1.000 (c=0.500 s=0.10 w=0.188) (c=0.500 s=0.10 w=0.188)  (6s)
+    K=2 [warmup] step   750  total=2.673e+01  E0=1.000 (c=0.500 s=0.10 w=0.188) (c=0.500 s=0.10 w=0.188)  (8s)
+    K=2 [scan  ] E0=0.993 c=[0.52, 0.38] s=[0.1, 0.05] sigma=[0.1, 0.1] score=4.128e-03 (K=0: 7.018e-03)
+    K=2 [settle] step  1000  total=5.296e+02  E0=0.993 (c=0.520 s=0.10 w=0.235) (c=0.380 s=0.05 w=0.235)  (11s)
+    K=2 [settle] step  1250  total=3.749e+01  E0=0.993 (c=0.520 s=0.10 w=0.235) (c=0.380 s=0.05 w=0.235)  (16s)
+    K=2 [settle] step  1500  total=2.621e+01  E0=0.993 (c=0.520 s=0.10 w=0.235) (c=0.380 s=0.05 w=0.235)  (22s)
+    K=2 [settle] step  1750  total=3.432e+02  E0=0.993 (c=0.520 s=0.10 w=0.235) (c=0.380 s=0.05 w=0.235)  (27s)
+    K=2 [adam  ] step  2000  total=1.727e+01  E0=0.983 (c=0.522 s=0.10 w=0.236) (c=0.382 s=0.05 w=0.235)  (32s)
+    K=2 [adam  ] step  2250  total=1.065e+01  E0=0.976 (c=0.525 s=0.14 w=0.274) (c=0.379 s=0.07 w=0.238)  (37s)
+    K=2 [adam  ] step  2500  total=6.272e+00  E0=1.028 (c=0.530 s=0.17 w=0.296) (c=0.373 s=0.07 w=0.252)  (42s)
+    K=2 [adam  ] step  2750  total=4.710e+00  E0=1.061 (c=0.536 s=0.18 w=0.310) (c=0.373 s=0.08 w=0.265)  (48s)
+    K=2 [adam  ] step  3000  total=4.408e+00  E0=1.081 (c=0.541 s=0.19 w=0.318) (c=0.375 s=0.09 w=0.274)  (53s)
+    K=2 [adam  ] step  3250  total=3.899e+00  E0=1.095 (c=0.544 s=0.20 w=0.323) (c=0.375 s=0.09 w=0.283)  (58s)
+    K=2 [adam  ] step  3500  total=4.122e+00  E0=1.106 (c=0.547 s=0.20 w=0.327) (c=0.376 s=0.10 w=0.290)  (64s)
+    K=2 [adam  ] step  3750  total=3.927e+00  E0=1.109 (c=0.549 s=0.20 w=0.329) (c=0.377 s=0.10 w=0.295)  (69s)
+    K=2 [adam  ] step  4000  total=3.564e+00  E0=1.114 (c=0.550 s=0.20 w=0.330) (c=0.378 s=0.10 w=0.299)  (74s)
+    K=2 [adam  ] step  4250  total=3.749e+00  E0=1.115 (c=0.551 s=0.20 w=0.332) (c=0.379 s=0.10 w=0.302)  (80s)
+    K=2 [adam  ] step  4500  total=4.018e+00  E0=1.118 (c=0.552 s=0.20 w=0.333) (c=0.379 s=0.11 w=0.306)  (85s)
+    K=2 [adam  ] step  4750  total=3.575e+00  E0=1.119 (c=0.552 s=0.20 w=0.333) (c=0.379 s=0.11 w=0.308)  (90s)
+    K=2 [adam  ] step  5000  total=3.472e+00  E0=1.120 (c=0.553 s=0.20 w=0.334) (c=0.380 s=0.11 w=0.310)  (95s)
+    K=2 [adam  ] step  5250  total=3.533e+00  E0=1.122 (c=0.553 s=0.20 w=0.334) (c=0.380 s=0.11 w=0.312)  (101s)
+    K=2 [adam  ] step  5500  total=3.381e+00  E0=1.121 (c=0.554 s=0.20 w=0.335) (c=0.380 s=0.11 w=0.313)  (106s)
+    K=2 [adam  ] step  5750  total=3.474e+00  E0=1.123 (c=0.554 s=0.20 w=0.335) (c=0.381 s=0.11 w=0.315)  (111s)
+    K=2 [adam  ] step  6000  total=3.517e+00  E0=1.123 (c=0.554 s=0.20 w=0.335) (c=0.381 s=0.11 w=0.316)  (116s)
+    K=2 [adam  ] step  6250  total=3.365e+00  E0=1.124 (c=0.554 s=0.20 w=0.336) (c=0.382 s=0.11 w=0.317)  (122s)
+    K=2 [adam  ] step  6500  total=3.564e+00  E0=1.124 (c=0.555 s=0.20 w=0.336) (c=0.382 s=0.11 w=0.318)  (127s)
+    K=2 [adam  ] step  6750  total=3.343e+00  E0=1.124 (c=0.555 s=0.20 w=0.336) (c=0.382 s=0.11 w=0.319)  (132s)
+    K=2 [lbfgs ] step  7050  total=3.223e+00  E0=1.125 (c=0.554 s=0.20 w=0.336) (c=0.383 s=0.11 w=0.320)  (139s)
+    K=2 [lbfgs ] step  7300  total=2.260e+00  E0=1.094 (c=0.522 s=0.15 w=0.336) (c=0.471 s=0.11 w=0.318)  (148s)
+    K=2 [lbfgs ] step  7550  total=2.126e+00  E0=1.089 (c=0.500 s=0.14 w=0.336) (c=0.500 s=0.10 w=0.318)  (156s)
+    K=2 [lbfgs ] step  7800  total=2.096e+00  E0=1.091 (c=0.500 s=0.14 w=0.335) (c=0.500 s=0.11 w=0.316)  (165s)
+    K=2 [lbfgs ] step  8050  total=1.873e+00  E0=1.075 (c=0.475 s=0.09 w=0.325) (c=0.513 s=0.16 w=0.270)  (173s)
+    K=2 [lbfgs ] step  8300  total=1.505e+00  E0=1.059 (c=0.479 s=0.07 w=0.318) (c=0.506 s=0.17 w=0.236)  (182s)
+    K=2 [lbfgs ] step  8550  total=1.385e+00  E0=1.051 (c=0.478 s=0.06 w=0.315) (c=0.506 s=0.18 w=0.222)  (191s)
+    K=2 [final ] step  8738  total=8.503e-01  E0=1.029 (c=0.460 s=0.04 w=0.302) (c=0.505 s=0.21 w=0.165)  (197s)
+  K=2 done in 3.3 min  chi2/N=0.57  E0=1.029  c=[0.46, 0.505] s=[0.036, 0.214] fwhm=[0.302, 0.165]
+  => PINN picks K=2 (BIC 62.2 vs 48.5); LSQ picks K=1; total 6.4 min
+  ETA: 0 runs left, ~0.0 h at 6.5 min/run
+summary -> D:\VK\Claude Code PINNS\PINNs 3RD CASE\outputs\summary.md  (63 runs)
+summary -> D:\VK\Claude Code PINNS\PINNs 3RD CASE\outputs\summary.md  (63 runs)
