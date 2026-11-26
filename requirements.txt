@@ -6,3 +6,6 @@ sympy>=1.12
 matplotlib
 scipy        # Step 2 baseline (smoothing spline)
 pytest
+scikit-fem>=12  # Phase 2: FE reference for the plate with a hole
+gmsh>=4.11      # Phase 2: mesh generation
+meshio

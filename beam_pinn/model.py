@@ -7,18 +7,19 @@ from torch import nn
 
 
 class MLP(nn.Module):
-    """Fully connected tanh network R -> R.
+    """Fully connected tanh network R^in_dim -> R^out_dim (default R -> R, the beam).
 
     tanh (not ReLU) because we differentiate w four times: ReLU nets have zero
     second derivative almost everywhere, so the beam residual would be meaningless.
+    The plate PINN (plate_pinn/) reuses this class with in_dim = 2.
     """
 
-    def __init__(self, width: int = 40, depth: int = 4):
+    def __init__(self, width: int = 40, depth: int = 4, in_dim: int = 1, out_dim: int = 1):
         super().__init__()
-        layers: list[nn.Module] = [nn.Linear(1, width), nn.Tanh()]
+        layers: list[nn.Module] = [nn.Linear(in_dim, width), nn.Tanh()]
         for _ in range(depth - 1):
             layers += [nn.Linear(width, width), nn.Tanh()]
-        layers.append(nn.Linear(width, 1))
+        layers.append(nn.Linear(width, out_dim))
         self.net = nn.Sequential(*layers)
         for m in self.net:
             if isinstance(m, nn.Linear):
