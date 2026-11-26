@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy to personal_info.local.json (git-ignored) and fill in. Used only for the title slide.",
+  "author": "Your Name",
+  "registration_number": "00-00-00",
+  "internal_guide": "Dr. Internal Guide (Institute, City)",
+  "external_guide": "External Guide (Organisation)"
+}
