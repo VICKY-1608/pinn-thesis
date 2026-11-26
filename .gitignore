@@ -1,4 +1,31 @@
+# Python / environment
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Generated results: regenerate with the run_*.py scripts (not versioned)
+outputs/
+logs/
+*.log
+
+# Model checkpoints and large numerical / mesh data
+*.pt
+*.pth
+*.npz
+*.npy
+*.vtk
+*.vtu
+*.msh
+
+# Slide decks, PDFs and slide renders (contain personal / affiliation details)
+*.pptx
+*.pdf
+~$*
+presentation/render/
+
+# Personal details for the title slide (template: presentation/personal_info.example.json)
+personal_info.local.json
+
+# Note: .gitignore cannot filter by size; GitHub rejects files > 100 MB.
+# Check before committing:  git ls-files -z | xargs -0 du -b | sort -n | tail
