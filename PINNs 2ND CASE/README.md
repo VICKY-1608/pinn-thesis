@@ -29,8 +29,12 @@ Both methods get the same information: known load, known BCs, known σ and known
 
 ## Results
 
-Full table: `outputs/summary.md` / `summary.csv`. All profiles: `outputs/summary_grid.png`.
-Per-run figures and JSON files: `outputs/runs/`.
+`run_damage_study.py` writes the full table (`outputs/summary.md` / `summary.csv`), all profiles
+(`outputs/summary_grid.png`) and per-run figures and JSON files (`outputs/runs/`). These outputs are
+not versioned; the profile grid is kept in
+[`docs/figures/beam_step2_summary_grid.png`](../docs/figures/beam_step2_summary_grid.png):
+
+![Step 2: identified damage profiles, all cases and noise levels](../docs/figures/beam_step2_summary_grid.png)
 
 Severity and width are shown as predicted / true. True width is 0.071 for every damage.
 

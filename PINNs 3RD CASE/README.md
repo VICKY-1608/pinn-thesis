@@ -35,6 +35,12 @@ methods estimate it.
 Full table (every method, case, noise level and damage, mean [min–max] over seeds):
 `outputs/summary.md` / `summary.csv`. All profiles: `outputs/summary_grid.png`. Severity and width
 ratios with error bars: `outputs/summary_errorbars.png`. Per-run figures and JSON: `outputs/runs/`.
+These are written by `run_param_study.py` and are not versioned; the two summary figures are kept in
+`docs/figures/`:
+
+![Step 3: identified damage profiles](../docs/figures/beam_step3_summary_grid.png)
+
+![Step 3: severity and width ratios with error bars over seeds](../docs/figures/beam_step3_summary_errorbars.png)
 
 ### Severity and width
 

@@ -155,12 +155,16 @@ on the units.
 
 All runs: 40 sensors, seed 0, default schedule (1k warm-up, 5k Adam, 1.5k L-BFGS),
 about 4.5 min each on a laptop CPU. "Interior" excludes the shaded bands where |M| < 10 % of max.
-Figures and logs are in `outputs/` (default run) and `outputs/step1_experiments/`.
+Runs write figures, logs and checkpoints to `outputs/` (default run) and `outputs/step1_experiments/`;
+these are not versioned, regenerate them with `run_inverse.py`. The default run's figure is kept in
+[`docs/figures/beam_step1_results.png`](docs/figures/beam_step1_results.png):
+
+![Step 1 default run: w fit, predicted vs true E(x), loss history, E error](docs/figures/beam_step1_results.png)
 
 | Noise | λ_reg | E error (whole beam) | E error (interior) | Max abs. error in E | Folder |
 |---|---|---|---|---|---|
 | 1 % | 10⁻³ | 22.4 % | 18.8 % | 1.16 | `step1_experiments/noise_0.01_reg_1e-3` |
-| **1 %** | **10⁻² (default)** | **13.6 %** | **13.0 %** | **0.56** | `outputs/results.png` |
+| **1 %** | **10⁻² (default)** | **13.6 %** | **13.0 %** | **0.56** | [`docs/figures/beam_step1_results.png`](docs/figures/beam_step1_results.png) |
 | 1 % | 3·10⁻² | 14.0 % | 13.4 % | 0.42 | `step1_experiments/noise_0.01_reg_3e-2` |
 | 1 % | 10⁻¹ | 15.2 % | 13.9 % | 0.38 | `step1_experiments/noise_0.01_reg_1e-1` |
 | 0.3 % | 10⁻² | 6.6 % | 5.1 % | 0.28 | `step1_experiments/noise_0.003_reg_1e-2` |
