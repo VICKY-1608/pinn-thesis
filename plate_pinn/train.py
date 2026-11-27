@@ -61,6 +61,7 @@ class TrainConfig:
     rar_candidates: int = 20000
     rar_add: int = 100
     rar_max: int = 2000
+    lbfgs_chunk: int = 0  # >0: restart L-BFGS every lbfgs_chunk iterations on a fresh random set
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -186,14 +187,23 @@ def train(model: PlatePINN, problem: Problem, cfg: TrainConfig,
         step += 1
 
     # ---- L-BFGS ----------------------------------------------------------------------
+    # Default: one L-BFGS run on a fixed (Sobol) set. With lbfgs_chunk > 0 the iterations are split into
+    # chunks; each chunk starts a new L-BFGS on a freshly drawn random set (+ RAR pool, updated before the
+    # chunk when RAR is on). This stops L-BFGS from overfitting one point set (seen with Fourier features).
     hist.stage_starts["lbfgs"] = step
+    n_eval = [0]
+    chunks = ([cfg.lbfgs_chunk] * (cfg.lbfgs_steps // cfg.lbfgs_chunk) if cfg.lbfgs_chunk > 0 else [cfg.lbfgs_steps])
     fixed = with_pool(sample_batch(problem, cfg.n_interior_lbfgs, cfg.n_boundary_lbfgs, None, cfg.seed))
-    hist.rar_points = int(pool.shape[0])
-    if cfg.lbfgs_steps > 0:
-        opt = torch.optim.LBFGS(model.parameters(), lr=1.0, max_iter=cfg.lbfgs_steps,
-                                max_eval=int(cfg.lbfgs_steps * 1.25), history_size=100,
+    for ci, n_it in enumerate(chunks):
+        if n_it <= 0:
+            continue
+        if cfg.lbfgs_chunk > 0:
+            if cfg.rar_every and ci > 0:
+                rar_update()
+            fixed = with_pool(sample_batch(problem, cfg.n_interior_lbfgs, cfg.n_boundary_lbfgs, gen))
+        opt = torch.optim.LBFGS(model.parameters(), lr=1.0, max_iter=n_it,
+                                max_eval=int(n_it * 1.25), history_size=100,
                                 tolerance_grad=1e-12, tolerance_change=1e-15, line_search_fn="strong_wolfe")
-        n_eval = [0]
 
         def closure():
             nonlocal step
@@ -208,6 +218,7 @@ def train(model: PlatePINN, problem: Problem, cfg: TrainConfig,
             return loss
 
         opt.step(closure)
+    hist.rar_points = int(pool.shape[0])
     terms = loss_terms(scaled_residuals(model, problem, fixed, form))
     log(terms, total_loss(terms, lam), "final")
     return hist

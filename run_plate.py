@@ -63,6 +63,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--rar-add", type=int, default=d.rar_add)
     p.add_argument("--rar-candidates", type=int, default=d.rar_candidates)
     p.add_argument("--rar-max", type=int, default=d.rar_max)
+    p.add_argument("--lbfgs-chunk", type=int, default=0,
+                   help="restart L-BFGS every N iterations on a fresh random point set (0 = one run, fixed set)")
     p.add_argument("--features", choices=["none", "fourier"], default="none", help="input embedding")
     p.add_argument("--fourier-m", type=int, default=32)
     p.add_argument("--fourier-sigma", type=float, default=1.0)
@@ -99,6 +101,7 @@ def main(argv=None) -> dict:
         weighting=a.weighting, weights=LossWeights(a.w_eq, a.w_const, a.w_bcu, a.w_bct),
         log_every=50 if a.quick else a.log_every, seed=a.seed, width=a.width, depth=a.depth,
         rar_every=a.rar_every, rar_add=a.rar_add, rar_candidates=a.rar_candidates, rar_max=a.rar_max,
+        lbfgs_chunk=a.lbfgs_chunk,
     )
     hard = None
     if a.hard_bc:

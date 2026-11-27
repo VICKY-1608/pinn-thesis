@@ -211,3 +211,15 @@ def test_rar_pool_grows():
                       rar_candidates=300, log_every=100)
     h = train(m, prob, cfg, verbose=False)
     assert h.rar_points == 14
+
+
+def test_lbfgs_chunks_resample_and_rar():
+    from plate_pinn.train import TrainConfig, train
+
+    prob = hole_problem(GLASS_EPOXY, 0.0, hole_frac=0.3)
+    m = PlatePINN("mixed", prob.domain.bbox, prob.scales, 10, 2)
+    cfg = TrainConfig(adam_steps=11, lbfgs_steps=6, lbfgs_chunk=3, n_interior=64, n_boundary=80,
+                      n_interior_lbfgs=64, n_boundary_lbfgs=80, rar_every=10, rar_add=5, rar_candidates=200,
+                      log_every=1000)
+    h = train(m, prob, cfg, verbose=False)
+    assert h.rar_points == 10  # 1 update in Adam + 1 before the second L-BFGS chunk

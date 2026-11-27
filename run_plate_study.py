@@ -183,6 +183,10 @@ def hole_table(material: str = "glass") -> str:
             change.append("hard BCs")
         if a.get("features", "none") != "none":
             change.append(f"Fourier m = {a['fourier_m']}, σ = {a['fourier_sigma']}")
+        if a.get("lbfgs", "5000") != "3000" or a.get("adam", "6000") != "2000":
+            change.append(f"{a['adam']} Adam + {a['lbfgs']} L-BFGS")
+        if a.get("lbfgs_chunk", "0") != "0":
+            change.append(f"L-BFGS chunks of {a['lbfgs_chunk']} on fresh sets")
         change = ", ".join(change) or "–"
         nh = max(sc["near_hole_rel_l2"].values())
         loss = sum(m["final_lambdas"][k] * m["final_terms"][k] for k in m["final_terms"])

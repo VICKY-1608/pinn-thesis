@@ -100,16 +100,25 @@ Every run differs from `abl0` in ONE setting (except `abl4` / `combo`, marked). 
 Errors are relative L2 vs FE on the 101 × 101 grid; SCF = σxx(0, R); FE SCF = 5.1376.
 Regenerate with `python run_plate_study.py hole`.
 
-| run | change | u | v | σxx | σyy | σxy | max near hole | SCF | SCF error | wall |
-|---|---|---|---|---|---|---|---|---|---|---|
-| check | baseline, only 500 L-BFGS | 2.8e-1 | 6.7e-1 | 2.1e-1 | 9.1e-1 | 5.8e-1 | 9.7e-1 | 1.006 | 80.4 % | 2 min |
-| abl0 | baseline | 2.5e-2 | 4.4e-2 | 2.5e-2 | 1.65e-1 | 8.3e-2 | 8.7e-2 | 3.903 | 24.0 % | 7 min |
-| abl1a | radial grading of hole points, p = 2 | 3.5e-2 | 6.6e-2 | 3.6e-2 | 1.98e-1 | 1.10e-1 | 1.25e-1 | 3.658 | 28.8 % | 7 min |
-| abl1b | RAR every 200 Adam steps, +100 points | 2.7e-2 | 5.3e-2 | 2.8e-2 | 1.84e-1 | 9.7e-2 | 1.15e-1 | 3.903 | 24.0 % | 7 min |
-| abl2 | hard BCs (distance-function transform) | 1.8e-2 | 4.6e-2 | 1.9e-2 | 1.44e-1 | 5.8e-2 | 7.1e-2 | 4.098 | 20.2 % | 7 min |
-| abl3 | Fourier features m = 32, σ = 1 | **9.6e-4** | **2.6e-3** | **8.9e-3** | **2.0e-2** | **1.2e-2** | **1.8e-2** | 4.551 | 11.4 % | 8 min |
-| abl4 | Fourier + hard BCs (combination) | running | | | | | | | | |
-| combo σ = 0.5 / 1 / 2 | Fourier + grading + RAR + hard BCs, 8000 L-BFGS | queued | | | | | | | | |
+| run | change | u | v | σxx | σyy | σxy | max near hole | SCF | SCF error | eq train / fresh | wall |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| check | baseline, only 500 L-BFGS | 2.8e-1 | 6.7e-1 | 2.1e-1 | 9.1e-1 | 5.8e-1 | 9.7e-1 | 1.006 | 80.4 % | – | 2 min |
+| abl0 | baseline | 2.5e-2 | 4.4e-2 | 2.5e-2 | 1.65e-1 | 8.3e-2 | 8.7e-2 | 3.903 | 24.0 % | 7.3e-5 / 6.4e-5 | 7 min |
+| abl1a | radial grading of hole points, p = 2 | 3.5e-2 | 6.6e-2 | 3.6e-2 | 1.98e-1 | 1.10e-1 | 1.25e-1 | 3.658 | 28.8 % | 1.0e-4 / 7.2e-5 | 7 min |
+| abl1b | RAR every 200 Adam steps, +100 points | 2.7e-2 | 5.3e-2 | 2.8e-2 | 1.84e-1 | 9.7e-2 | 1.15e-1 | 3.903 | 24.0 % | 9.3e-5 / 8.3e-5 | 7 min |
+| abl2 | hard BCs (distance-function transform) | 1.8e-2 | 4.6e-2 | 1.9e-2 | 1.44e-1 | 5.8e-2 | 7.1e-2 | 4.098 | 20.2 % | 1.7e-4 / 1.8e-4 | 7 min |
+| abl3 | Fourier features m = 32, σ = 1 | **9.6e-4** | **2.6e-3** | **8.9e-3** | **2.0e-2** | **1.2e-2** | **1.8e-2** | 4.551 | 11.4 % | 5.9e-6 / 5.5e-5 | 8 min |
+| abl4 | Fourier σ = 1 + hard BCs (combination) | 2.6e-1 | 4.8e-1 | 1.7e-1 | 7.3e-1 | 7.3e-1 | 6.7e-1 | 2.491 | 51.5 % | 4.3e-5 / **2.6** | 16 min |
+| combo_sig1_fixedset | Fourier σ = 1 + grading + RAR, 8000 L-BFGS (one fixed set) | 1.8e-4 | 5.0e-4 | 2.9e-3 | 9.4e-3 | 5.6e-3 | 8.0e-3 | 4.956 | 3.5 % | 1.5e-6 / 5.3e-6 | 129 min* |
+| combo_sig1_chunk | as above, L-BFGS in 8 chunks of 1000 on fresh sets | 1.9e-3 | 2.5e-3 | 1.3e-2 | 3.8e-2 | 2.8e-2 | 4.0e-2 | 4.519 | 12.0 % | 2.6e-5 / 3.1e-5 | 196 min* |
+| combo_sig0.5 (hard BC) | Fourier σ = 0.5 + grading + RAR + hard BCs, 8000 L-BFGS (fixed set) | **3.4e-4** | **8.1e-4** | **1.9e-3** | **1.1e-2** | **5.3e-3** | **4.8e-3** | **5.011** | **2.5 %** | 7.4e-6 / 8.0e-6 | 142 min* |
+| combo_sig2 (hard BC) | Fourier σ = 2 + grading + RAR + hard BCs | killed at L-BFGS 7750 / 8000: u 3.9e-1, v 5.7e-1, σxx 2.7e-1 (failed like abl4) | | | | | | | | | |
+| combo_sig0.5_chunk, combo_sig2_chunk | – | not run (queue stopped: system low on memory) | | | | | | | | | |
+
+`eq train / fresh`: mean squared scaled equilibrium residual on the L-BFGS training set vs on 20 000 fresh
+uniform points (seed 123) — a ratio ≫ 1 means the net overfits the collocation points.
+\* Wall times of the combo runs are inflated ~2×: by mistake two runs shared the CPU (an orphaned process of
+an earlier queue version kept running beside the new queue).
 
 Findings:
 * The baseline is not limited by Adam (plateau ~1.6e-2 loss) but by L-BFGS length: 500 → 3000 iterations
@@ -121,6 +130,16 @@ Findings:
   to ~4; elsewhere the hole-edge and ligament profiles match FE.
 * Hard BCs help moderately (all fields, SCF 24 → 20 %). Grading alone made things worse (fewer points elsewhere),
   RAR alone had no effect at this budget.
+* **Combined configuration (8000 L-BFGS)**: Fourier + grading + RAR with σ = 1 reaches SCF 3.5 % and all field
+  errors < 1 %; with hard BCs and σ = 0.5 the SCF error is 2.5 % (target ~3 % met) with all fields < 1.1 %.
+  The longer L-BFGS stage is what moves the SCF: abl3 (3000 iterations) 11.4 % → 3.5 %.
+* **Hard BCs + Fourier depend on σ**: σ = 0.5 works (no overfitting, train/fresh residual 7e-6 / 8e-6); σ = 1
+  (abl4) and σ = 2 fail with errors of 25–55 % and, for abl4, a fresh-point residual 6 × 10⁴ times the training
+  value (spikes at r ≈ 0.4–0.8): the high-frequency embedding combined with the transform overfits the fixed
+  point set. Without hard BCs, σ = 1 does not overfit (5e-6 vs 1.5e-6).
+* **Chunked L-BFGS on fresh point sets is worse** (SCF 12 % vs 3.5 %): each restart throws away the curvature
+  history, so the 8 × 1000 iterations behave like a much shorter run. Not used further; the code stays
+  (`--lbfgs-chunk`, default off) and the fresh-point residual is used as the overfitting check instead.
 * Regression capacity check (fit 4 × 40 nets to FE data, no physics): u 4.6e-3, σxx 3.8e-3, σyy/σxy ~1.6e-2,
   but σ from C·ε(u) 6–21 %: derivatives are the weak point without features.
 
@@ -144,10 +163,11 @@ The θ = 30° queue was reported as killed for low system memory. Findings:
 
 ## Next steps
 
-1. Finish the combined configuration (Fourier + grading + RAR + hard BCs, 2000 Adam + 8000 L-BFGS) for
-   Fourier σ = 0.5, 1, 2; pick the configuration that meets SCF within ~3 % and field errors < 5 %.
-2. With that configuration: full glass/epoxy runs, mixed (main) and displacement (cross-check; hard BCs are
-   mixed-only, so the cross-check uses soft BCs), then SCF vs collocation density.
+1. Candidate configuration for glass/epoxy: Fourier σ = 0.5 (m = 32) + radial grading p = 2 + RAR + hard BCs,
+   2000 Adam + 8000 L-BFGS (SCF 2.5 %, fields < 1.1 %). Open checks before full runs (awaiting approval):
+   σ = 0.5 without hard BCs (for the displacement-form cross-check, which has no hard BCs) and a second seed.
+2. With that configuration: full glass/epoxy runs, mixed (main) and displacement (cross-check), then SCF vs
+   collocation density.
 3. Stop and report glass/epoxy (SCF, field errors, error maps near the hole) before carbon/epoxy.
 4. Carbon/epoxy (same steps; FE convergence study first), commit milestone.
 5. Report `PHASE2_STEP1_REPORT.md`, README section; then the PR into `main`.
