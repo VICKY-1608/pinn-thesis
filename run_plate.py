@@ -23,6 +23,7 @@ import torch
 import plate_pinn  # noqa: F401  (float64)
 from plate_pinn.losses import LossWeights
 from plate_pinn.material import CARBON_EPOXY, GLASS_EPOXY
+from plate_pinn.memory import memory_mb
 from plate_pinn.metrics import FIELDS, errors, make_exact_eval, predict
 from plate_pinn.model import PlatePINN
 from plate_pinn.plotting import plot_fields, plot_history
@@ -109,7 +110,10 @@ def main(argv=None) -> dict:
     wall = time.time() - t0
 
     pred = predict(model, xy_eval, prob.C_field)
+    mem = memory_mb()
     metrics = {"rel_l2": errors(pred, ref), "wall_time_s": wall,
+               "memory_mb": {"peak_rss": mem["peak"], "final_rss": mem["rss"], "final_private": mem["private"],
+                             "rss_first_log": hist.rss_mb[0], "rss_max_logged": max(hist.rss_mb)},
                "final_terms": {k: v[-1] for k, v in hist.terms.items()},
                "final_lambdas": {k: v[-1] for k, v in hist.lambdas.items()}}
     if a.problem == "hole":
@@ -143,6 +147,7 @@ def main(argv=None) -> dict:
     print("\nrelative L2 errors:")
     for k, v in metrics["rel_l2"].items():
         print(f"  {k:8s} {v:.3e}")
+    print(f"peak RSS {mem['peak']:.0f} MB (first log {hist.rss_mb[0]:.0f} MB, max logged {max(hist.rss_mb):.0f} MB)")
     print(f"wall time {wall:.0f}s  ->  {out}")
     return metrics
 

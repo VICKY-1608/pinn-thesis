@@ -29,6 +29,7 @@ from typing import Callable
 
 import torch
 
+from .memory import memory_mb
 from .losses import TERMS, LossWeights, loss_terms, sample_batch, scaled_residuals, total_loss
 from .model import PlatePINN
 from .problems import Problem
@@ -67,6 +68,7 @@ class History:
     errors: dict[str, list[float]] = field(default_factory=dict)  # diagnostic (needs a reference)
     stage_starts: dict[str, int] = field(default_factory=dict)
     wall_time: list[float] = field(default_factory=list)
+    rss_mb: list[float] = field(default_factory=list)  # resident memory at each log (leak check)
 
 
 def _abs_grads_by_term(model: PlatePINN, terms: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
@@ -117,6 +119,8 @@ def train(model: PlatePINN, problem: Problem, cfg: TrainConfig,
             hist.lambdas[k].append(lam[k])
         hist.total.append(total.item())
         hist.wall_time.append(time.time() - t0)
+        mem = memory_mb()
+        hist.rss_mb.append(mem["rss"])
         msg = ""
         if eval_fn is not None:
             errs = eval_fn(model)
@@ -126,7 +130,7 @@ def train(model: PlatePINN, problem: Problem, cfg: TrainConfig,
         if verbose:
             parts = " ".join(f"{k}={terms[k].item():.2e}" for k in names)
             lams = "" if cfg.weighting == "fixed" else "  lam " + " ".join(f"{lam[k]:.2g}" for k in names)
-            print(f"[{stage:5s}] {step:6d} L={total.item():.3e}  {parts}{lams}{msg}  ({time.time() - t0:.0f}s)", flush=True)
+            print(f"[{stage:5s}] {step:6d} L={total.item():.3e}  {parts}{lams}{msg}  ({time.time() - t0:.0f}s, rss {mem['rss']:.0f} MB)", flush=True)
 
     # ---- Adam ----------------------------------------------------------------------
     hist.stage_starts["adam"] = 0

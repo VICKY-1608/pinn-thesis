@@ -9,3 +9,4 @@ pytest
 scikit-fem>=12  # Phase 2: FE reference for the plate with a hole
 gmsh>=4.11      # Phase 2: mesh generation
 meshio
+psutil          # Phase 2: peak-memory log per run
