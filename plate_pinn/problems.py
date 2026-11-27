@@ -124,7 +124,7 @@ def mms_problem(lamina: Lamina = CARBON_EPOXY, theta: float = 0.0) -> Problem:
 # B. Orthotropic plate with a central circular hole under uniaxial tension (quarter model)
 # ---------------------------------------------------------------------------------------
 def hole_problem(lamina: Lamina, theta: float = 0.0, W: float = 1.0, H: float = 1.0, R: float = 0.2,
-                 hole_frac: float = 0.0, hole_band: float = 0.2) -> Problem:
+                 hole_frac: float = 0.0, hole_band: float = 0.2, hole_grading: float = 1.0) -> Problem:
     """Full plate 2W x 2H with hole radius R, far-field traction sigma0 on x = +-W.
 
     Hatted units: L = W (half-width), sigma0 = applied traction, E_ref = E1. Symmetry about
@@ -135,7 +135,7 @@ def hole_problem(lamina: Lamina, theta: float = 0.0, W: float = 1.0, H: float = 
         raise ValueError("quarter-symmetry model is only valid for theta = 0 or 90 deg")
     scaling = Scaling(L=W, sigma0=1.0, E_ref=lamina.E1)  # stresses in units of sigma0
     C_hat = scaling.C_hat(lamina_stiffness(lamina, theta))
-    dom = QuarterPlateWithHole(1.0, H / W, R / W, hole_frac, hole_band / W)
+    dom = QuarterPlateWithHole(1.0, H / W, R / W, hole_frac, hole_band / W, hole_grading)
 
     def applied(xy):
         t = _zeros2(xy)

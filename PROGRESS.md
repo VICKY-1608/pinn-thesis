@@ -18,7 +18,8 @@ Last updated: 2026-11-27. Branch: `phase2-plate-forward` (merge into `main` afte
 | Repo pushed to private GitHub `VICKY-1608/pinn-thesis` (`main`, `phase2-plate-forward`); outputs, checkpoints, decks and personal details excluded | `.gitignore` | done |
 | Key figures for READMEs | `docs/figures/` (1.6 MB) | done |
 
-Test B (orthotropic plate with a hole vs FE): **not started**, waiting for confirmation.
+Test B (orthotropic plate with a hole vs FE), glass/epoxy: FE reference done and verified; PINN ablation in progress
+(target: SCF within ~3 % of FE, field errors < 5 %). Full runs and carbon/epoxy not started.
 
 ## Current results: MMS relative L2 error (101 × 101 grid, carbon/epoxy, target < 1e-2)
 
@@ -41,9 +42,87 @@ Regenerate with `python run_plate_study.py mms` (writes `outputs/plate/mms_summa
 
 Peak RAM of the θ = 30° runs: 541–669 MB per process (θ = 0° runs predate the logging). Wall time at θ = 30°: 13–21 min per run (the mixed/fixed run's ~11 h is invalid, see below).
 
-Summary: fixed and NTK pass in all 8 cases (worst 1.57e-3); LRA fails 3 of 4 (its weights grow until the equilibrium term is starved). NTK gives no consistent gain over fixed weights.
+Summary: fixed and NTK pass in all 8 cases (worst 1.57e-3); LRA fails 3 of 4. NTK gives no consistent gain over fixed weights.
+
+### Finding: failure mode of LRA (runs kept in `outputs/plate/`, not deleted)
+
+LRA (Wang, Teng & Perdikaris 2021) sets λ_i ∝ max|∇θ L_eq| / mean|∇θ L_i|. With our loss scaling, the
+boundary and constitutive terms have small, smooth gradients compared with the peaky equilibrium gradient, so
+their λ grow steadily (final λ = 1e4–9e4 relative to λ_eq = 1) and are then frozen for L-BFGS. The optimiser
+then fits the BCs and the constitutive law almost exactly (final terms 1e-9–2e-7) while the equilibrium loss
+ends at 1.2e-4–6.8e-3, versus 3–5e-7 with fixed weights (residual RMS 20–140× larger). Errors: 2.6e-2 (mixed,
+0°), 1.2e-1 (mixed, 30°), 2.8e-2 (displacement, 30°); the displacement form at 0° still passed (4.7e-3) but
+was ~6× worse than fixed weights. The failure is worse at θ = 30° and in the mixed form (one more term to inflate). Conclusion: with
+physically scaled residuals, max/mean-gradient balancing over-weights the well-conditioned terms; LRA is kept
+behind its flag for reference only.
 
 Run settings (all): seed 0, 6000 Adam steps (lr 1e-3 → 1e-5, 2000 interior + 400 boundary points resampled each step), then up to 5000 L-BFGS iterations on a fixed set (4000 + 800 points); 5 networks (one per field), 4 × 40 tanh; float64; 4 CPU threads.
+
+## Test B, glass/epoxy: FE reference (done, verified)
+
+`plate_pinn/fem.py` (scikit-fem P2, gmsh mesh graded to the hole, stresses by L2 projection of C·ε(u_h));
+`python run_plate_study.py fe --material glass --levels 7` writes `outputs/plate/fe/glass/` (levels, reference,
+`fe_convergence.md`, `fe_scf_convergence.png`). Quarter model W = H = 1, R = 0.2 (d/W = 0.2), θ = 0°.
+
+| level | h at hole | elements | dofs | SCF = σxx(0,R)/σ0 | ΔSCF | max field diff vs finest (R<r<2R) |
+|---|---|---|---|---|---|---|
+| 0 | R/8 | 267 | 1 164 | 4.7714 | | 3.1e-2 |
+| 1 | R/16 | 664 | 2 826 | 4.9842 | +2.1e-1 | 1.3e-2 |
+| 2 | R/32 | 2 080 | 8 634 | 5.0817 | +9.8e-2 | 6.4e-3 |
+| 3 | R/64 | 7 293 | 29 776 | 5.1178 | +3.6e-2 | 2.9e-3 |
+| 4 | R/128 | 27 199 | 109 976 | 5.1320 | +1.4e-2 | 1.2e-3 |
+| 5 | R/256 | 32 646 | 132 186 | 5.1365 | +4.6e-3 | 5.6e-4 |
+| 6 (reference) | R/512 | 55 976 | 226 378 | **5.1376** | +1.0e-3 | – |
+
+Observed order 2.1; Richardson-extrapolated SCF 5.1379 (reference within 6e-5). Peak σxx on the hole is at (0, R).
+
+Verification of the FE code: patch tests (affine displacement, θ = 0°/30°, with and without hole) exact to
+1e-14; uniform tension exact; force balance ∫σxx dy over sections = 1 to 1e-5; large plate (d/W = 0.04)
+isotropic SCF 3.013 (Kirsch 3), glass 4.426 (Lekhnitskii 4.402, Tan-corrected 4.409).
+
+Sanity check of SCF = 5.14 vs theory: Lekhnitskii K_T∞ (E1 = 39, E2 = 13, G12 = 4.5 GPa, ν12 = 0.28) = 4.402;
+Tan's orthotropic finite-width correction for d/W = 0.2 gives K_T = 4.605 for a LONG strip. Our plate is
+short (loaded edge 5R from the hole, length = width); FE at the same d/W with the loaded edge moved out:
+L/W = 1 → 5.132, 2 → 4.634, 4 → 4.559 (Tan 4.605, −1 %). Isotropic: 3.360 / 3.156 / 3.152 vs 3.140 (Howland).
+So 5.14 is consistent: ≈ 4.6 from width, +11 % from the short length.
+
+## Test B: PINN changes
+
+* Boundary loss: averaged per (edge, component) group instead of over the pooled points. With pooling, the
+  hole arc (9 % of the boundary points) hardly counted: in the first quick run the hole traction residual was
+  0.33 (RMS, scaled) while the loss looked small. Identity on the MMS square (equal groups), so the MMS results
+  stand (test added).
+
+## Test B, glass/epoxy: PINN ablation (mixed form, fixed weights, seed 0, 4 × 40 per field)
+
+Every run differs from `abl0` in ONE setting (except `abl4` / `combo`, marked). Steps: 2000 Adam + 3000 L-BFGS,
+2000 + 400 points (Adam, resampled), 4000 + 800 (L-BFGS), 30 % of interior points in R < r < 2R.
+Errors are relative L2 vs FE on the 101 × 101 grid; SCF = σxx(0, R); FE SCF = 5.1376.
+Regenerate with `python run_plate_study.py hole`.
+
+| run | change | u | v | σxx | σyy | σxy | max near hole | SCF | SCF error | wall |
+|---|---|---|---|---|---|---|---|---|---|---|
+| check | baseline, only 500 L-BFGS | 2.8e-1 | 6.7e-1 | 2.1e-1 | 9.1e-1 | 5.8e-1 | 9.7e-1 | 1.006 | 80.4 % | 2 min |
+| abl0 | baseline | 2.5e-2 | 4.4e-2 | 2.5e-2 | 1.65e-1 | 8.3e-2 | 8.7e-2 | 3.903 | 24.0 % | 7 min |
+| abl1a | radial grading of hole points, p = 2 | 3.5e-2 | 6.6e-2 | 3.6e-2 | 1.98e-1 | 1.10e-1 | 1.25e-1 | 3.658 | 28.8 % | 7 min |
+| abl1b | RAR every 200 Adam steps, +100 points | 2.7e-2 | 5.3e-2 | 2.8e-2 | 1.84e-1 | 9.7e-2 | 1.15e-1 | 3.903 | 24.0 % | 7 min |
+| abl2 | hard BCs (distance-function transform) | 1.8e-2 | 4.6e-2 | 1.9e-2 | 1.44e-1 | 5.8e-2 | 7.1e-2 | 4.098 | 20.2 % | 7 min |
+| abl3 | Fourier features m = 32, σ = 1 | **9.6e-4** | **2.6e-3** | **8.9e-3** | **2.0e-2** | **1.2e-2** | **1.8e-2** | 4.551 | 11.4 % | 8 min |
+| abl4 | Fourier + hard BCs (combination) | running | | | | | | | | |
+| combo σ = 0.5 / 1 / 2 | Fourier + grading + RAR + hard BCs, 8000 L-BFGS | queued | | | | | | | | |
+
+Findings:
+* The baseline is not limited by Adam (plateau ~1.6e-2 loss) but by L-BFGS length: 500 → 3000 iterations
+  takes u from 28 % to 2.5 %, and the loss was still falling. The loss is a poor proxy here (low loss, large
+  error) because a field that ignores the hole satisfies equilibrium well.
+* Fourier features help by far the most (u, v 10–20× better; stresses 3–8×): the steep gradient at the hole is
+  the representation bottleneck (spectral bias). The remaining SCF error sits in a thin layer at the peak
+  (hole edge 75°–90°, and within ~0.015 ≈ 0.08 R of the edge along the ligament), where σxx falls from 5.14
+  to ~4; elsewhere the hole-edge and ligament profiles match FE.
+* Hard BCs help moderately (all fields, SCF 24 → 20 %). Grading alone made things worse (fewer points elsewhere),
+  RAR alone had no effect at this budget.
+* Regression capacity check (fit 4 × 40 nets to FE data, no physics): u 4.6e-3, σxx 3.8e-3, σyy/σxy ~1.6e-2,
+  but σ from C·ε(u) 6–21 %: derivatives are the weak point without features.
 
 ## Decisions made
 
@@ -65,12 +144,10 @@ The θ = 30° queue was reported as killed for low system memory. Findings:
 
 ## Next steps
 
-1. ~~Finish the θ = 30° MMS runs~~ (done; all 5 completed with RSS logging, no further memory problems).
-2. Agree on the configuration carried into test B (proposal: fixed weights; mixed form primary, displacement form as cross-check; LRA dropped; NTK kept only behind its flag).
-3. **Test B, glass/epoxy** (after confirmation):
-   1. `plate_pinn/fem.py`: scikit-fem P2 solver on a gmsh mesh graded to the hole; patch test; FE mesh-convergence study of the SCF; check against K_T∞ and the finite-width correction for d/W = 0.2.
-   2. PINN vs FE: contours, pointwise error maps, relative L2 errors, SCF at (0, R); `--quick` first, then full runs.
-   3. SCF vs collocation density (interior points and hole refinement fraction).
-   4. Commit milestone "glass hole passing".
-4. Test B, carbon/epoxy (same steps), commit milestone.
-5. Report `PHASE2_STEP1_REPORT.md`, README section, open issues before the inverse step; then open the PR into `main`.
+1. Finish the combined configuration (Fourier + grading + RAR + hard BCs, 2000 Adam + 8000 L-BFGS) for
+   Fourier σ = 0.5, 1, 2; pick the configuration that meets SCF within ~3 % and field errors < 5 %.
+2. With that configuration: full glass/epoxy runs, mixed (main) and displacement (cross-check; hard BCs are
+   mixed-only, so the cross-check uses soft BCs), then SCF vs collocation density.
+3. Stop and report glass/epoxy (SCF, field errors, error maps near the hole) before carbon/epoxy.
+4. Carbon/epoxy (same steps; FE convergence study first), commit milestone.
+5. Report `PHASE2_STEP1_REPORT.md`, README section; then the PR into `main`.

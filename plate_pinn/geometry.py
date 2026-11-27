@@ -93,11 +93,13 @@ class Rectangle(Domain):
 class QuarterPlateWithHole(Domain):
     """[0,W] x [0,H] minus the disc r < R centred at the origin (quarter model, symmetry
     planes x = 0 and y = 0). `hole_frac` of the interior points are drawn from the
-    annulus R < r < R + hole_band, to resolve the stress concentration."""
+    annulus R < r < R + hole_band, to resolve the stress concentration: area-uniform for
+    hole_grading = 1, r = R + band * u^p (clustered towards the hole edge) for hole_grading = p > 1."""
 
-    def __init__(self, W: float = 1.0, H: float = 1.0, R: float = 0.2, hole_frac: float = 0.0, hole_band: float = 0.2):
+    def __init__(self, W: float = 1.0, H: float = 1.0, R: float = 0.2, hole_frac: float = 0.0, hole_band: float = 0.2,
+                 hole_grading: float = 1.0):
         self.W, self.H, self.R = W, H, R
-        self.hole_frac, self.hole_band = hole_frac, hole_band
+        self.hole_frac, self.hole_band, self.hole_grading = hole_frac, hole_band, hole_grading
         self.bbox = (0.0, W, 0.0, H)
 
         def hole_map(t):
@@ -132,6 +134,9 @@ class QuarterPlateWithHole(Domain):
         else:
             u = torch.rand(n_ring, 2, generator=gen)
         R0, R1 = self.R, min(self.R + self.hole_band, self.W, self.H)
-        r = torch.sqrt(R0**2 + u[:, 0] * (R1**2 - R0**2))
+        if self.hole_grading == 1.0:
+            r = torch.sqrt(R0**2 + u[:, 0] * (R1**2 - R0**2))
+        else:
+            r = R0 + (R1 - R0) * u[:, 0] ** self.hole_grading
         th = u[:, 1] * (math.pi / 2)
         return torch.cat([base, torch.stack([r * torch.cos(th), r * torch.sin(th)], dim=1)])

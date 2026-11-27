@@ -161,3 +161,53 @@ def test_adaptive_weight_targets_are_finite(form):
         assert all(math.isfinite(v) and v > 0 for v in tgt.values())
         assert tgt["eq"] == 1.0
     assert LossWeights().as_dict(form).keys() == tgt.keys()
+
+
+def test_boundary_groups_equal_weight_and_mms_unchanged():
+    """bc terms = mean over (edge, component) groups of the group mean; identity on the MMS square."""
+    from plate_pinn.losses import _equal_group_weight
+
+    a, b = torch.full((10,), 2.0), torch.full((40,), 1.0)
+    assert _equal_group_weight([a, b]).pow(2).mean().item() == pytest.approx((4.0 + 1.0) / 2)
+    gen = torch.Generator().manual_seed(0)
+    for n_bc in (400, 800):
+        batch = sample_batch(mms_problem(CARBON_EPOXY), 50, n_bc, gen)
+        sizes = {e[1].shape[0] for e in batch.edges}
+        assert len(sizes) == 1  # equal groups -> weights are exactly 1 (MMS results unaffected)
+
+
+def test_hard_bc_quarter_hole_exact_and_smooth():
+    """Every BC of the hole problem is satisfied exactly by the output transform, for any weights."""
+    from plate_pinn.model import QuarterHoleHardBC
+
+    prob = hole_problem(GLASS_EPOXY, 0.0, hole_frac=0.3)
+    torch.manual_seed(3)
+    m = PlatePINN("mixed", prob.domain.bbox, prob.scales, 20, 3, hard_bc=QuarterHoleHardBC(1.0, 1.0, 0.2))
+    batch = sample_batch(prob, 200, 400, torch.Generator().manual_seed(0))
+    t = loss_terms(scaled_residuals(m, prob, batch, "mixed"))
+    assert t["bc_u"].item() < 1e-28 and t["bc_t"].item() < 1e-28
+    assert torch.isfinite(t["eq"]) and t["eq"].item() > 0
+
+
+def test_fourier_features_and_hole_grading():
+    from plate_pinn.model import FourierFeatures
+
+    ff = FourierFeatures(8, 2.0, seed=0)
+    assert ff(torch.zeros(5, 2)).shape == (5, 18)
+    flat = hole_problem(GLASS_EPOXY, 0.0, hole_frac=0.5).domain.sample_interior(4000, torch.Generator().manual_seed(0))
+    graded = hole_problem(GLASS_EPOXY, 0.0, hole_frac=0.5, hole_grading=2.0).domain.sample_interior(
+        4000, torch.Generator().manual_seed(0))
+    near = lambda xy: (xy.norm(dim=1) < 0.25).float().mean().item()  # noqa: E731
+    assert near(graded) > near(flat)
+    assert (graded.norm(dim=1) > 0.2).all()
+
+
+def test_rar_pool_grows():
+    from plate_pinn.train import TrainConfig, train
+
+    prob = hole_problem(GLASS_EPOXY, 0.0, hole_frac=0.3)
+    m = PlatePINN("mixed", prob.domain.bbox, prob.scales, 10, 2)
+    cfg = TrainConfig(adam_steps=21, lbfgs_steps=0, n_interior=64, n_boundary=80, rar_every=10, rar_add=7,
+                      rar_candidates=300, log_every=100)
+    h = train(m, prob, cfg, verbose=False)
+    assert h.rar_points == 14

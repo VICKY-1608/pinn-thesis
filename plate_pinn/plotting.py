@@ -132,3 +132,36 @@ def plot_scf_convergence(fe_h, fe_scf, pinn_n=None, pinn_scf=None, kt_inf=None, 
     fig.tight_layout()
     fig.savefig(out, dpi=130, facecolor=SURFACE)
     plt.close(fig)
+
+
+def plot_hole_detail(prof: dict, out_profiles: Path, out_band: Path, title: str = "") -> None:
+    """(1) sigma_xx along the hole edge and along the ligament x = 0, PINN vs FE.
+    (2) FE / PINN / |error| maps in the ring R < r < 2R (all five fields)."""
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), facecolor=SURFACE)
+    ax = axes[0]
+    _style(ax, "σxx on the hole edge")
+    ang = np.degrees(prof["theta"])
+    ax.plot(ang, prof["edge_fe_sxx"], color=INK, lw=2.2, label="FE")
+    ax.plot(ang, prof["edge_pinn_sxx"], color=BLUE, lw=1.6, ls="--", label="PINN")
+    ax.set_xlabel("angle from the load axis [deg]  (90° = (0, R))")
+    ax.set_ylabel("σxx / σ0")
+    ax.legend(frameon=False, fontsize=9, labelcolor=INK)
+    ax = axes[1]
+    _style(ax, "σxx along the ligament x = 0")
+    ax.plot(prof["lig_y"], prof["lig_fe_sxx"], color=INK, lw=2.2, label="FE")
+    ax.plot(prof["lig_y"], prof["lig_pinn_sxx"], color=BLUE, lw=1.6, ls="--", label="PINN")
+    ax.set_xlabel("y / W")
+    ax.legend(frameon=False, fontsize=9, labelcolor=INK)
+    if title:
+        fig.suptitle(title, x=0.01, ha="left", color=INK, fontsize=11)
+    fig.tight_layout()
+    fig.savefig(out_profiles, dpi=130, facecolor=SURFACE)
+    plt.close(fig)
+
+    r, t = prof["band_r"], prof["band_t"]
+    X, Y = r * np.cos(t), r * np.sin(t)
+    sh = r.shape
+    names = ("u", "v", "sxx", "syy", "sxy")
+    ref = {k: prof[f"band_fe_{k}"].reshape(sh) for k in names}
+    pred = {k: prof[f"band_pinn_{k}"].reshape(sh) for k in names}
+    plot_fields(X, Y, np.ones(sh, bool), ref, pred, out_band, "FE", names, title=title + "   (ring R < r < 2R)")

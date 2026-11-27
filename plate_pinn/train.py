@@ -30,7 +30,7 @@ from typing import Callable
 import torch
 
 from .memory import memory_mb
-from .losses import TERMS, LossWeights, loss_terms, sample_batch, scaled_residuals, total_loss
+from .losses import TERMS, Batch, LossWeights, loss_terms, sample_batch, scaled_residuals, total_loss
 from .model import PlatePINN
 from .problems import Problem
 
@@ -54,6 +54,13 @@ class TrainConfig:
     seed: int = 0
     width: int = 40
     depth: int = 4
+    # Residual-based adaptive refinement (RAR, Lu et al. 2021): every rar_every Adam steps, evaluate the
+    # interior residual on rar_candidates random points and add the rar_add worst to a persistent pool
+    # (at most rar_max, oldest dropped) that is appended to every Adam batch and to the L-BFGS set.
+    rar_every: int = 0
+    rar_candidates: int = 20000
+    rar_add: int = 100
+    rar_max: int = 2000
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -69,6 +76,7 @@ class History:
     stage_starts: dict[str, int] = field(default_factory=dict)
     wall_time: list[float] = field(default_factory=list)
     rss_mb: list[float] = field(default_factory=list)  # resident memory at each log (leak check)
+    rar_points: int = 0  # size of the RAR pool at the end of Adam
 
 
 def _abs_grads_by_term(model: PlatePINN, terms: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
@@ -132,13 +140,31 @@ def train(model: PlatePINN, problem: Problem, cfg: TrainConfig,
             lams = "" if cfg.weighting == "fixed" else "  lam " + " ".join(f"{lam[k]:.2g}" for k in names)
             print(f"[{stage:5s}] {step:6d} L={total.item():.3e}  {parts}{lams}{msg}  ({time.time() - t0:.0f}s, rss {mem['rss']:.0f} MB)", flush=True)
 
+    pool = torch.zeros(0, 2)
+
+    def rar_update():
+        nonlocal pool
+        cand = problem.domain.sample_interior(cfg.rar_candidates, gen)
+        score = []
+        for i in range(0, cand.shape[0], 5000):
+            r = scaled_residuals(model, problem, Batch(cand[i:i + 5000], []), form)
+            sc = r["eq"].pow(2).sum(1) + (r["const"].pow(2).sum(1) if "const" in r else 0)
+            score.append(sc.detach())
+        idx = torch.topk(torch.cat(score), cfg.rar_add).indices
+        pool = torch.cat([pool, cand[idx]])[-cfg.rar_max:]
+
+    def with_pool(batch):
+        return batch if pool.shape[0] == 0 else Batch(torch.cat([batch.interior, pool]), batch.edges)
+
     # ---- Adam ----------------------------------------------------------------------
     hist.stage_starts["adam"] = 0
     opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
     gamma = (cfg.lr_final / cfg.lr) ** (1.0 / max(cfg.adam_steps, 1))
     sched = torch.optim.lr_scheduler.ExponentialLR(opt, gamma)
     for _ in range(cfg.adam_steps):
-        batch = sample_batch(problem, cfg.n_interior, cfg.n_boundary, gen)
+        if cfg.rar_every and step > 0 and step % cfg.rar_every == 0:
+            rar_update()
+        batch = with_pool(sample_batch(problem, cfg.n_interior, cfg.n_boundary, gen))
         res = scaled_residuals(model, problem, batch, form)
         terms = loss_terms(res)
         if cfg.weighting != "fixed" and step % cfg.update_every == 0:
@@ -161,7 +187,8 @@ def train(model: PlatePINN, problem: Problem, cfg: TrainConfig,
 
     # ---- L-BFGS ----------------------------------------------------------------------
     hist.stage_starts["lbfgs"] = step
-    fixed = sample_batch(problem, cfg.n_interior_lbfgs, cfg.n_boundary_lbfgs, None, cfg.seed)
+    fixed = with_pool(sample_batch(problem, cfg.n_interior_lbfgs, cfg.n_boundary_lbfgs, None, cfg.seed))
+    hist.rar_points = int(pool.shape[0])
     if cfg.lbfgs_steps > 0:
         opt = torch.optim.LBFGS(model.parameters(), lr=1.0, max_iter=cfg.lbfgs_steps,
                                 max_eval=int(cfg.lbfgs_steps * 1.25), history_size=100,

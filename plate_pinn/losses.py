@@ -65,6 +65,11 @@ def _traction_scale(s: dict[str, float], n: torch.Tensor) -> torch.Tensor:
 def scaled_residuals(fn: FieldFn, problem: Problem, batch: Batch, form: str) -> dict[str, torch.Tensor]:
     """Per-point scaled residuals: {'eq': (N,2), 'const': (N,3), 'bc_u': (M,), 'bc_t': (K,)}.
 
+    Boundary residuals are grouped per (edge, component); each group gets the same total weight in
+    mean(r^2) whatever its number of points (point weight sqrt(N / (G N_g))). Otherwise a short edge,
+    such as the hole arc (~9 % of the boundary length), hardly counts. On the MMS square all groups have
+    the same size, so the weights are exactly 1 there.
+
     Interior and boundary points go through the networks in ONE pass (as in beam_pinn),
     which is ~2x faster than one pass per edge."""
     s = problem.scales
@@ -92,9 +97,16 @@ def scaled_residuals(fn: FieldFn, problem: Problem, batch: Batch, form: str) -> 
                 bc_u.append((disp[sl, c] - target[:, c]) / u_scale[c])
             else:
                 bc_t.append((trac[:, c] - target[:, c]) / t_scale[:, c])
-    out["bc_u"] = torch.cat(bc_u)
-    out["bc_t"] = torch.cat(bc_t)
+    out["bc_u"] = _equal_group_weight(bc_u)
+    out["bc_t"] = _equal_group_weight(bc_t)
     return out
+
+
+def _equal_group_weight(groups: list[torch.Tensor]) -> torch.Tensor:
+    if not groups:
+        return torch.zeros(0)
+    n = sum(g.shape[0] for g in groups)
+    return torch.cat([g * (n / (len(groups) * g.shape[0])) ** 0.5 for g in groups])
 
 
 def loss_terms(res: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
