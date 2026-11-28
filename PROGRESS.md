@@ -143,6 +143,25 @@ Findings:
 * Regression capacity check (fit 4 × 40 nets to FE data, no physics): u 4.6e-3, σxx 3.8e-3, σyy/σxy ~1.6e-2,
   but σ from C·ε(u) 6–21 %: derivatives are the weak point without features.
 
+## Test B, glass/epoxy: candidate configurations (2000 Adam + 8000 L-BFGS, Fourier m = 32, σ = 0.5, grading p = 2, RAR)
+
+SCF error vs the Richardson-extrapolated FE value 5.1379; field errors relative L2 vs FE (101 × 101 grid);
+residual = mean squared scaled equilibrium residual on the L-BFGS training set vs 20 000 fresh uniform points.
+Error maps: `outputs/plate/<run>/hole_band.png` (ring R < r < 2R), profiles `hole_profiles.png`.
+
+| run | hard BCs | seed | u | v | σxx | σyy | σxy | SCF | error vs 5.1379 | σxx hole edge | eq train / fresh | peak RSS | wall |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| cand_sig0.5_soft | no | 0 | 1.9e-4 | 5.2e-4 | 1.5e-3 | 6.0e-3 | 3.7e-3 | 5.048 | **1.76 %** | 1.2e-2 | 1.4e-6 / 1.8e-6 | 828 MB | 28 min |
+| combo_sig0.5 | yes | 0 | 3.4e-4 | 8.1e-4 | 1.9e-3 | 1.1e-2 | 5.3e-3 | 5.011 | 2.47 % | 1.5e-2 | 7.4e-6 / 8.0e-6 | 846 MB | (shared CPU) |
+| cand_sig0.5_hard | yes | 1 | stopped at L-BFGS step 9000 (system low on memory); last logged errors u 4.9e-4, v 1.1e-3, σxx 1.9e-3, σyy 1.2e-2, σxy 5.3e-3 | | | | | | | | | | |
+
+* No overfitting in either completed run (fresh / train ≈ 1).
+* Without hard BCs σ = 0.5 is slightly better on every metric, so hard BCs are not needed; the same
+  configuration can then be used for the displacement-form cross-check.
+* Near-hole error maps: largest errors in a thin layer at the hole edge near 90° (σxx max 1.8 % of max|σxx|
+  soft, 2.5 % hard); no spikes away from the hole.
+* The seed-1 run still has to be repeated (needs ~1 GB free RAM; the browser was using ~5 GB).
+
 ## Decisions made
 
 1. **Material and geometry defaults**: carbon/epoxy E1 = 140, E2 = 10, G12 = 5 GPa, ν12 = 0.3; glass/epoxy E1 = 39, E2 = 13, G12 = 4.5 GPa, ν12 = 0.28. Hole: quarter model [0, 1]², R = 0.2 (d/W = 0.2), fibres at 0° along the load (θ supported in code via Q-bar).
